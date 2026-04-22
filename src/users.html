@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Apex Admin</div>
+      <nav id="sidebarNav"></nav>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button id="mobileNavToggle" class="btn btn-secondary btn-small" type="button">Menu</button>
+          <div>
+            <p class="topbar-title" id="topbarPageTitle">Users</p>
+            <p class="topbar-subtitle">Date: <span id="topbarDate"></span></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill">Unread: <strong id="topbarNotificationCount">0</strong></span>
+          <span class="topbar-user">Logged in as <strong id="topbarUserEmail"></strong></span>
+          <button id="logoutBtn" class="btn-danger">Logout</button>
+        </div>
+      </div>
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">Home / Users</div>
+          <h1>Users Management</h1>
+          <p>Create, update, search, and manage user records.</p>
+        </div>
+      </header>
+
+      <section class="card section-card">
+        <h3 class="section-title">User Form</h3>
+        <form id="userForm" class="toolbar">
+          <input id="userName" type="text" placeholder="Name" required>
+          <input id="userEmail" type="email" placeholder="Email" required>
+          <select id="userRole">
+            <option>Admin</option><option>Editor</option><option>Manager</option>
+          </select>
+          <select id="userStatus">
+            <option>Active</option><option>Inactive</option>
+          </select>
+          <button id="userSubmitBtn" type="submit">Add User</button>
+          <button id="resetUserBtn" type="button" class="btn-secondary">Reset</button>
+        </form>
+      </section>
+
+      <div class="toolbar">
+        <input id="userSearch" type="text" placeholder="Search by name, email, role">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/users.js"></script>
+</body>
+</html>

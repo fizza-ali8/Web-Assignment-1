@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Apex Admin</div>
+      <nav id="sidebarNav"></nav>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button id="mobileNavToggle" class="btn btn-secondary btn-small" type="button">Menu</button>
+          <div>
+            <p class="topbar-title" id="topbarPageTitle">Analytics</p>
+            <p class="topbar-subtitle">Date: <span id="topbarDate"></span></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill">Unread: <strong id="topbarNotificationCount">0</strong></span>
+          <span class="topbar-user">Logged in as <strong id="topbarUserEmail"></strong></span>
+          <button id="logoutBtn" class="btn-danger">Logout</button>
+        </div>
+      </div>
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">Home / Analytics</div>
+          <h1>Analytics</h1>
+          <p>Monitor growth trends and traffic channels with mock insights.</p>
+        </div>
+      </header>
+      <div class="chart-grid">
+        <div class="card section-card">
+          <h3 class="section-title">Weekly Visitors</h3>
+          <canvas id="trafficChart" height="140"></canvas>
+        </div>
+        <div class="card section-card">
+          <h3 class="section-title">Traffic Sources</h3>
+          <canvas id="channelChart" height="140"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/analytics.js"></script>
+</body>
+</html>

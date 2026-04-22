@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-wrapper">
+    <h2>Login</h2>
+    <p class="topbar-subtitle">Access your professional admin workspace.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required>
+      <p id="loginError" class="message-error"></p>
+      <button type="submit">Login</button>
+    </form>
+    <p>No account? <a href="signup.html">Signup</a></p>
+    <p><a href="index.html">Back to Home</a></p>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>StorageUtil.seedData(); AuthUtil.initAuthPages();</script>
+</body>
+</html>

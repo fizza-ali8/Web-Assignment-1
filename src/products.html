@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Apex Admin</div>
+      <nav id="sidebarNav"></nav>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button id="mobileNavToggle" class="btn btn-secondary btn-small" type="button">Menu</button>
+          <div>
+            <p class="topbar-title" id="topbarPageTitle">Products</p>
+            <p class="topbar-subtitle">Date: <span id="topbarDate"></span></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill">Unread: <strong id="topbarNotificationCount">0</strong></span>
+          <span class="topbar-user">Logged in as <strong id="topbarUserEmail"></strong></span>
+          <button id="logoutBtn" class="btn-danger">Logout</button>
+        </div>
+      </div>
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">Home / Products</div>
+          <h1>Products & Orders</h1>
+          <p>Manage inventory, stock state, and sortable product data.</p>
+        </div>
+      </header>
+
+      <section class="card section-card">
+        <h3 class="section-title">Product Form</h3>
+        <form id="productForm" class="toolbar">
+          <input id="productName" type="text" placeholder="Name" required>
+          <input id="productPrice" type="number" placeholder="Price" required>
+          <input id="productQuantity" type="number" placeholder="Quantity" required>
+          <input id="productPicture" type="url" placeholder="Image URL">
+          <select id="productStatus"><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select>
+          <button id="productSubmitBtn" type="submit">Add Product</button>
+          <button id="resetProductBtn" type="button" class="btn-secondary">Reset</button>
+        </form>
+      </section>
+
+      <div class="toolbar">
+        <input id="productFilter" type="text" placeholder="Filter by name">
+        <select id="productSort">
+          <option value="">Sort</option>
+          <option value="price">Price</option>
+          <option value="quantity">Quantity</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Price</th><th>Status</th><th>Picture</th><th>Quantity</th><th>Action</th></tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/products.js"></script>
+</body>
+</html>
