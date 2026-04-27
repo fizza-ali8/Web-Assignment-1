@@ -25,6 +25,7 @@ body {
     radial-gradient(circle at 5% 15%, rgba(6, 182, 212, 0.12), transparent 28%),
     var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 body.dark {
@@ -441,6 +442,7 @@ tbody tr:hover {
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 canvas {
@@ -475,6 +477,14 @@ canvas {
     left: 0;
   }
 
+  body.sidebar-open::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 20;
+  }
+
   #mobileNavToggle {
     display: inline-flex;
   }
@@ -485,5 +495,80 @@ canvas {
 
   .chart-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(1180px, 94%);
+  }
+
+  .auth-wrapper {
+    padding: 22px 18px;
+  }
+
+  .landing-hero {
+    padding: 56px 0 42px;
+  }
+
+  .topbar {
+    align-items: stretch;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar-user {
+    width: 100%;
+  }
+
+  .page-header {
+    margin-top: 14px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-item {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-area {
+    padding: 10px;
+  }
+
+  .topbar {
+    padding: 10px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 8px;
+  }
+
+  #mobileNavToggle,
+  #logoutBtn {
+    width: 100%;
+  }
+
+  .pill {
+    width: 100%;
+    text-align: center;
+  }
+
+  .stat h3 {
+    font-size: 24px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+    font-size: 13px;
   }
 }

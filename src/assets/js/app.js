@@ -67,6 +67,21 @@ function initProtectedPage(activePage) {
       document.body.classList.toggle("sidebar-open");
     });
   }
+
+  document.addEventListener("click", (event) => {
+    if (!document.body.classList.contains("sidebar-open")) return;
+    if (window.innerWidth > 980) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest(".sidebar") || target.closest("#mobileNavToggle")) return;
+    document.body.classList.remove("sidebar-open");
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 980) {
+      document.body.classList.remove("sidebar-open");
+    }
+  });
 }
 
 window.AppShell = { initProtectedPage, applyDarkMode };
